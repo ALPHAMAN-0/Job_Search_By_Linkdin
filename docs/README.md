@@ -1,37 +1,37 @@
-# Job_Search_By_Linkdin documentation
+# Job_Search_By_Linkdin: documentation
 
-Last reviewed: 2026-12-05. Written from the code as it was on that date.
+A resume-based job search portal. A job seeker uploads a PDF or DOCX resume, and the app ranks stored jobs by fit, with explainable scores and apply links. It is built with React, Express 5, MongoDB 7 and a Node.js worker. The code is in `resume_job_portal/`.
 
-The app lives in `resume_job_portal/`. These docs describe it.
+## The five pillars
 
-## What is in this folder
+| # | Pillar | What it answers | Start here |
+|---|--------|-----------------|------------|
+| 1 | Docs as Code | How these docs are written, reviewed and kept current | [01-docs-as-code](01-docs-as-code/README.md) |
+| 2 | arc42 | The whole architecture, in 12 standard sections | [02-arc42](02-arc42/README.md) |
+| 3 | C4 model | Architecture diagrams: context, containers, components, code | [03-c4-model](03-c4-model/README.md) |
+| 4 | ADR (MADR) | Why each significant technical decision was made | [04-adr](04-adr/README.md) |
+| 5 | RTM | Requirement, design, code, test, and the gaps | [05-rtm](05-rtm/README.md) |
 
-| Folder or file | What it holds |
-|----------------|---------------|
-| [architecture/](architecture/README.md) | arc42 architecture documentation, 12 sections, one file per section |
-| [adr/](adr/README.md) | Architecture Decision Records. Each file records one decision |
-| [requirements/traceability-matrix.md](requirements/traceability-matrix.md) | Requirements traceability matrix: requirement, design, code, tests, status |
+## Where to start
 
-Other notes at the repo root (`README.md`, `ARCHITECTURE.md`, `CLAUDE.md`) predate this folder.
-The three empty files under `resume_job_portal/docs/` (architecture, API contract and MVP roadmap)
-are also empty. This folder does not change them.
+| You are | Read |
+|---------|------|
+| New to the project | [arc42 §1 Introduction](02-arc42/01-introduction-and-goals.md), then [C4 Level 1](03-c4-model/01-system-context.md) and [Level 2](03-c4-model/02-container.md) |
+| About to change the code | [Docs as Code guide](01-docs-as-code/README.md) and [ADR index](04-adr/README.md) |
+| Reviewing or testing | [Traceability matrix](05-rtm/README.md) |
+| Running or deploying it | [arc42 §7 Deployment view](02-arc42/07-deployment-view.md) |
 
-## Docs as code
+## Other documentation
 
-These rules apply to this repository:
+These files were not written by this documentation and are left as they are.
 
-1. Docs live in the repo next to the code. They are plain Markdown.
-2. Diagrams are Mermaid, written in the Markdown files. They render on GitHub.
-3. A change to the code that changes behaviour, structure or configuration updates the docs
-   in the same pull request.
-4. A new architectural decision gets a new ADR. Do not rewrite an accepted ADR. Mark it
-   superseded and write a new one that replaces it.
-5. Every new requirement gets a row in the requirements traceability matrix.
-6. Do not write secrets, personal data or real environment variable values into docs.
-   Name the variables only.
-7. Mark anything inferred rather than read from the code as `(inferred)`.
+- [ARCHITECTURE.md](../ARCHITECTURE.md): an older architecture note at the repository root. It predates this folder.
+- [README.md](../README.md): the project overview at the repository root.
+- Short component notes at the repository root: [Backend.md](../Backend.md), [Frontend.md](../Frontend.md), [Worker.md](../Worker.md), [Database.md](../Database.md) and [Shared.md](../Shared.md).
+- [resume_job_portal/docs/](../resume_job_portal/docs/): the app's own `docs` folder, with three files that are empty: `architecture.md`, `api-contract.md` and `mvp-roadmap.md`.
 
-## Related files
+## Status
 
-- Project overview: [README.md](../README.md)
-- Older architecture notes at the repo root: [ARCHITECTURE.md](../ARCHITECTURE.md)
+| Generated | Commit | Scope |
+|-----------|--------|-------|
+| 2026-12-06 | `5a07fac` | Whole repository. Migrated from the 2026-12-05 layout: arc42 moved to `02-arc42/`, ADRs to `04-adr/` (converted to MADR, plus ADR-0006), RTM to `05-rtm/`, and the C4 model and Docs as Code pillars added |
